@@ -140,12 +140,12 @@
             position: relative;
             transition: transform 0.2s ease-out, border 0.8s ease, box-shadow 0.8s ease;
             box-shadow: 0 0 20px rgba(242, 202, 80, 0);
-            animation: ring-reveal 2s forwards;
+            animation: ring-reveal 1s forwards;
         }
 
         @keyframes ring-reveal {
-            0% { transform: scale(0.5); opacity: 0; border-color: rgba(242, 202, 80, 0); }
-            100% { transform: scale(1); opacity: 1; border-color: rgba(242, 202, 80, 0.4); box-shadow: 0 0 40px rgba(242, 202, 80, 0.15); }
+            0% { transform: scale(0.25); opacity: 0; border-color: rgba(242, 202, 80, 0); }
+            100% { transform: scale(0.5); opacity: 1; border-color: rgba(242, 202, 80, 0.4); box-shadow: 0 0 40px rgba(242, 202, 80, 0.15); }
         }
 
         .loading-ring.expand {
@@ -160,8 +160,16 @@
             text-align: center;
             opacity: 0;
             transform: translateY(10px);
-            animation: text-fade-up 1s 1s forwards;
+            animation: text-fade-up 0.5s forwards;
         }
+
+        .loading-text.fade-out {
+        opacity: 0;
+        transform: translateY(-15px);
+        transition:
+            opacity 0.8s ease,
+            transform 0.8s ease;
+}
 
         @keyframes text-fade-up {
             to { opacity: 1; transform: translateY(0); }
@@ -173,7 +181,7 @@
             background: rgba(242, 202, 80, 0.3);
             border-radius: 50%;
             pointer-events: none;
-            animation: float-particle 10s infinite linear;
+            animation: float-particle 5s infinite linear;
         }
 
         @keyframes float-particle {
@@ -384,10 +392,6 @@
                 </p>
 </div>
 </div>
-<div class="absolute bottom-12 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2 opacity-0 transition-opacity duration-1000 delay-1000 animate-pulse" id="scroll-indicator">
-<span class="font-label-caps text-label-caps text-primary tracking-widest">DISCOVER</span>
-<span class="material-symbols-outlined text-primary">arrow_downward</span>
-</div>
 </section>
 <!-- Methodology Section -->
 <section class="py-24 px-margin-mobile md:px-margin-desktop relative" id="process">
@@ -548,16 +552,12 @@
 <!-- Category: Video Editing -->
 <div class="mb-20">
 <h3 class="font-headline-md text-headline-md text-on-surface-variant mb-8 border-b border-white/10 pb-4 reveal-up">Video Editing</h3>
-<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
 <!-- Project 1 -->
-<div class="spotlight-card rounded-xl overflow-hidden group reveal-up aspect-[9/16] cursor-pointer relative shadow-lg hover:shadow-primary/20 transition-all duration-500 hover:-translate-y-2" onclick="window.open('https://drive.google.com/file/d/1JP0t7dcf4CMMba-Vs4VAIDo2g0QbslzU/view', '_blank')" onmouseenter="this.querySelector('video').play()" onmouseleave="let v = this.querySelector('video'); v.pause(); v.currentTime = 0;">
-<img alt="Video Project" class="w-full h-full object-cover absolute inset-0 static-poster transition-opacity duration-500" src="Viral Hooks.jpeg"/>
-<video class="w-full h-full object-cover absolute inset-0 video-preview group-hover:scale-105 transition-transform duration-700" loop="" muted="" playsinline="" preload="none">
+<div class="spotlight-card rounded-xl overflow-hidden group reveal-up aspect-[9/16] cursor-pointer relative shadow-lg hover:shadow-primary/20 transition-all duration-500 hover:-translate-y-2" >
+<video class="w-full h-full object-cover" controls>
 <source src="Viral Hooks.mp4" type="video/mp4"/>
 </video>
-<div class="absolute inset-0 flex items-center justify-center video-overlay-play">
-
-</div>
 <div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/10 transition-colors duration-500 pointer-events-none mix-blend-overlay"></div>
 <div class="absolute bottom-4 left-4 right-4 p-6 bg-surface-glass backdrop-blur-md border border-white/10 rounded-xl spotlight-content transform translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
 <div class="font-label-caps text-label-caps text-primary tracking-widest mb-2">Instagram Reel Edit</div>
@@ -566,14 +566,10 @@
 </div>
 </div>
 <!-- Project 2 -->
-<div class="spotlight-card rounded-xl overflow-hidden group reveal-up aspect-[9/16] cursor-pointer relative shadow-lg hover:shadow-primary/20 transition-all duration-500 hover:-translate-y-2" onclick="window.open('https://drive.google.com/file/d/1eHTjdMz2ku5evQQI4CCyNkG9f8vUmUH2/view', '_blank')" onmouseenter="this.querySelector('video').play()" onmouseleave="let v = this.querySelector('video'); v.pause(); v.currentTime = 0;">
-<img alt="Video Project" class="w-full h-full object-cover absolute inset-0 static-poster transition-opacity duration-500" src="Branding.jpeg"/>
-<video class="w-full h-full object-cover absolute inset-0 video-preview group-hover:scale-105 transition-transform duration-700" loop="" muted="" playsinline="" preload="none">
+<div class="spotlight-card rounded-xl overflow-hidden group reveal-up aspect-[9/16] cursor-pointer relative shadow-lg hover:shadow-primary/20 transition-all duration-500 hover:-translate-y-2" >
+<video class="w-full h-full object-cover" controls>
 <source src="Branding.mp4" type="video/mp4"/>
 </video>
-<div class="absolute inset-0 flex items-center justify-center video-overlay-play">
-
-</div>
 <div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/10 transition-colors duration-500 pointer-events-none mix-blend-overlay"></div>
 <div class="absolute bottom-4 left-4 right-4 p-6 bg-surface-glass backdrop-blur-md border border-white/10 rounded-xl spotlight-content transform translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
 <div class="font-label-caps text-label-caps text-primary tracking-widest mb-2">Brand Promotional Reel</div>
@@ -672,14 +668,17 @@
 
         // Trigger loading sequence completion
         setTimeout(() => {
-            loadingRing.classList.add('expand');
-            setTimeout(() => {
-                loadingScreen.classList.add('fade-out');
-                document.body.classList.add('entrance-active');
-                mainNav.classList.remove('opacity-0');
+
+            loadingScreen.classList.add('fade-out');
+
+            document.body.classList.add('entrance-active');
+            mainNav.classList.remove('opacity-0');
+
+            if (scrollIndicator) {
                 scrollIndicator.classList.remove('opacity-0');
-            }, 800);
-        }, 3200);
+            }
+
+        }, 1000);
 
         // Intersection Observer for Scroll Reveals
         const observerOptions = {
